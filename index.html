@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PantryPal</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
+
+</head>
+
+
+<body>
+
+
+  <header>
+
+    <div class="wrapper header-content">
+      <div>
+
+        <h1>PantryPal</h1>
+        <p>See what you have and what you need to buy.</p>
+
+      </div>
+
+
+      <button id="theme-button" type="button">Dark mode</button>
+
+    </div>
+
+  </header>
+
+  <main class="wrapper">
+
+    <section class="panel">
+      <h2 id="form-title">Add a grocery item</h2>
+
+      <form id="item-form">
+        <div class="fields">
+
+          <label>
+            Item name
+            <input id="item-name" type="text" maxlength="60" placeholder="Milk" required>
+          </label>
+          <label>
+            Quantity
+            <input id="item-quantity" type="number" min="0" step="1" value="1" required>
+          </label>
+          <label>
+            Reorder at
+            <input id="item-reorder" type="number" min="0" step="1" value="1" required>
+
+          </label>
+
+        </div>
+
+
+        <div class="actions">
+
+          <button id="save-button" class="primary" type="submit">Add item</button>
+          <button id="cancel-button" type="button" hidden>Cancel edit</button>
+
+        </div>
+
+
+      </form>
+
+      <p id="form-message" class="muted"></p>
+
+    </section>
+
+    <div class="dashboard">
+
+
+      <section class="panel inventory-panel">
+
+        <h2>Inventory</h2>
+        <label class="search">
+          Search
+          <input id="search" type="search" placeholder="Search by item name">
+
+        </label>
+        <p id="inventory-empty" class="muted"></p>
+
+        <div id="inventory"></div>
+
+      </section>
+
+      <section class="panel">
+
+        <h2>Shopping list</h2>
+
+        <p class="muted">Items appear here when their quantity reaches or drops below their reorder level.</p>
+
+          <ul id="shopping-list"></ul>
+          
+        <p id="shopping-empty" class="muted">Nothing to buy right now.</p>
+
+          <button id="copy-button" type="button" disabled>Copy shopping list</button>
+
+        <p id="copy-message" class="muted"></p>
+
+      </section>
+
+    </div>
+
+  </main>
+
+</body>
+</html>
